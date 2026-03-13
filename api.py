@@ -8,5 +8,6 @@ api = OpenSkyApi()
 states = api.get_states(bbox=brazil_bbox)
 
 if states:
-    for s in states.states:
-        print(f"Voo {s.callsign} - País: {s.origin_country} - Altitude: {s.baro_altitude} - Longitude: {s.longitude} ")
+    for s in states.states: #se retornar nulo o programa não le
+        if s.baro_altitude and s.longitude:
+             print(f"Voo {s.callsign} - País: {s.     origin_country} - Altitude: {s.baro_altitude} - Longitude: {s.longitude} ")
